@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#7356a5">
+<title>Catatan Kegiatan</title>
+<style>
+:root{--purple:#7356a5;--purple2:#9278bd;--ink:#29243a;--muted:#817b91;--bg:#f6f3fb;--card:#fff;--line:#eee9f5;--green:#39866c;--rose:#d66b83}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(135deg,#f7f3fb,#f1f5fa);font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:var(--ink);min-height:100vh}
+.wrap{max-width:1000px;margin:auto;padding:28px 18px 50px}.hero{background:linear-gradient(120deg,#7356a5,#9b83c2);color:#fff;border-radius:24px;padding:28px 30px;position:relative;overflow:hidden;box-shadow:0 12px 30px #7356a526}
+.hero:after{content:"✓";position:absolute;font-size:190px;right:28px;top:-55px;color:#ffffff18;font-weight:800}.eyebrow{font-size:12px;letter-spacing:2px;text-transform:uppercase;opacity:.85;font-weight:700}.hero h1{font-size:clamp(28px,5vw,42px);margin:8px 0 5px}.hero p{margin:0;opacity:.9;max-width:560px;line-height:1.5}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin:18px 0}.stat{background:#fff;border:1px solid var(--line);border-radius:17px;padding:15px 18px;box-shadow:0 4px 15px #30234a08}.stat small{color:var(--muted);display:block;font-size:12px}.stat strong{font-size:25px;display:block;margin-top:3px}
+.layout{display:grid;grid-template-columns: minmax(260px, .82fr) minmax(0,1.5fr);gap:17px;align-items:start}.panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:0 6px 22px #30234a08}.panel h2{font-size:18px;margin:0 0 15px}.field{margin-bottom:13px}.field label{display:block;font-size:12px;font-weight:700;color:#5f586d;margin-bottom:6px}.field input,.field select{width:100%;border:1px solid #e5dfed;background:#fcfbfe;border-radius:11px;padding:12px;font:inherit;color:var(--ink);outline:none}.field input:focus,.field select:focus{border-color:var(--purple);box-shadow:0 0 0 3px #7356a51c}.btn{border:0;border-radius:11px;background:var(--purple);color:white;padding:12px 16px;font-weight:700;font-size:14px;cursor:pointer;width:100%;transition:.15s}.btn:hover{background:#60448f;transform:translateY(-1px)}.list-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}.list-head h2{margin:0}.search{width:190px;max-width:48%;padding:10px 12px;border:1px solid #e5dfed;border-radius:10px;font:inherit;font-size:13px}
+.filters{display:flex;gap:7px;flex-wrap:wrap;margin:0 0 15px}.filter{border:1px solid #e8e2f0;background:#fff;color:#6c6579;padding:7px 12px;border-radius:30px;font-size:12px;font-weight:700;cursor:pointer}.filter.active{background:#7356a5;color:white;border-color:#7356a5}
+.task{display:flex;align-items:flex-start;gap:11px;padding:14px 2px;border-top:1px solid var(--line)}.task:first-child{border-top:0}.check{width:19px;height:19px;accent-color:var(--green);margin-top:2px;flex:none;cursor:pointer}.task-main{min-width:0;flex:1}.task-title{font-weight:700;overflow-wrap:anywhere}.task.done .task-title{text-decoration:line-through;color:#aaa3b3}.meta{display:flex;gap:7px;flex-wrap:wrap;margin-top:6px;color:var(--muted);font-size:11px}.tag{padding:3px 8px;border-radius:20px;background:#f0ebf7;color:#72579b}.date{color:#8a8396}.delete{border:0;background:#fff0f2;color:#c6536b;border-radius:9px;padding:7px 9px;cursor:pointer;font-size:12px;font-weight:700}.empty{text-align:center;padding:34px 12px;color:var(--muted)}.empty .symbol{font-size:34px;margin-bottom:7px}.empty strong{display:block;color:#514a60;margin-bottom:4px}
+.footer{text-align:center;color:#9992a5;font-size:11px;margin-top:18px}
+@media(max-width:720px){.wrap{padding:16px 12px 35px}.hero{padding:23px 20px}.hero:after{right:-5px;font-size:140px}.layout{grid-template-columns:1fr}.stats{gap:8px}.stat{padding:12px}.stat strong{font-size:22px}.panel{padding:17px}.search{max-width:45%}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+  <div class="eyebrow">Teman mengatur kegiatan</div>
+  <h1>Tugas Informatika XI-8 <span aria-hidden="true">✦</span></h1>
+  <p>Catat kegiatan, susun berdasarkan kategori, dan tandai tugas yang sudah selesai. Satu langkah kecil membuat harimu lebih teratur.</p>
+</header>
+<section class="stats" aria-label="Ringkasan tugas">
+  <div class="stat"><small>Semua kegiatan</small><strong id="total">0</strong></div>
+  <div class="stat"><small>Belum selesai</small><strong id="pending">0</strong></div>
+  <div class="stat"><small>Sudah selesai</small><strong id="completed">0</strong></div>
+</section>
+<main class="layout">
+  <section class="panel">
+    <h2>＋ Tambah kegiatan</h2>
+    <form id="taskForm">
+      <div class="field"><label for="taskInput">Nama kegiatan atau tugas</label><input id="taskInput" type="text" placeholder="Contoh: Mengerjakan tugas Informatika" maxlength="100" required></div>
+      <div class="field"><label for="category">Kategori</label><select id="category"><option> sekolah</option><option>Pribadi</option><option>Rumah</option><option>Lainnya</option></select></div>
+      <div class="field"><label for="deadline">Tanggal kegiatan (opsional)</label><input id="deadline" type="date"></div>
+      <button class="btn" type="submit">Simpan kegiatan</button>
+    </form>
+  </section>
+  <section class="panel">
+    <div class="list-head"><h2>Daftar kegiatan</h2><input id="search" class="search" type="search" placeholder="Cari kegiatan..." aria-label="Cari kegiatan"></div>
+    <div class="filters" role="group" aria-label="Filter kegiatan">
+      <button class="filter active" data-filter="all">Semua</button>
+      <button class="filter" data-filter="pending">Belum selesai</button>
+      <button class="filter" data-filter="done">Selesai</button>
+    </div>
+    <div id="taskList" aria-live="polite"></div>
+  </section>
+</main>
+<div class="footer">Informatika XI-8 · To-Do List</div>
+</div>
+<script>
+(() => {
+ const KEY='catatan_kegiatan_tasks_v1';
+ let tasks=[];
+ try { tasks=JSON.parse(localStorage.getItem(KEY)||'[]'); if(!Array.isArray(tasks)) tasks=[]; } catch(e){tasks=[];}
+ let filter='all';
+ const $=id=>document.getElementById(id);
+ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(tasks));}catch(e){}};
+ const safe=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const dateText=d=>{if(!d)return '';const x=new Date(d+'T00:00:00');return isNaN(x)?d:x.toLocaleDateString('id-ID',{day:'numeric',month:'short',year:'numeric'});};
+ function render(){
+   $('total').textContent=tasks.length;
+   $('pending').textContent=tasks.filter(t=>!t.done).length;
+   $('completed').textContent=tasks.filter(t=>t.done).length;
+   const q=$('search').value.trim().toLowerCase();
+   const shown=tasks.filter(t=>(filter==='all'||(filter==='done'?t.done:!t.done)) && (t.title.toLowerCase().includes(q)||t.category.toLowerCase().includes(q)));
+   if(!shown.length){$('taskList').innerHTML='<div class="empty"><div class="symbol">📝</div><strong>'+(tasks.length?'Tidak ada kegiatan yang cocok':'Belum ada kegiatan')+'</strong><span>'+(tasks.length?'Coba kata kunci atau filter lain.':'Tambahkan kegiatan pertamamu melalui formulir di samping.')+'</span></div>';return;}
+   $('taskList').innerHTML=shown.map(t=>`<div class="task ${t.done?'done':''}">
+     <input class="check" type="checkbox" data-check="${t.id}" ${t.done?'checked':''} aria-label="Tandai selesai">
+     <div class="task-main"><div class="task-title">${safe(t.title)}</div><div class="meta"><span class="tag">${safe(t.category)}</span>${t.date?`<span class="date">◷ ${safe(dateText(t.date))}</span>`:''}<span>${t.done?'Selesai':'Belum selesai'}</span></div></div>
+     <button class="delete" data-delete="${t.id}" aria-label="Hapus kegiatan">Hapus</button>
+   </div>`).join('');
+ }
+ $('taskForm').addEventListener('submit',e=>{
+   e.preventDefault();const title=$('taskInput').value.trim();if(!title)return;
+   tasks.unshift({id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),title,category:$('category').value.trim(),date:$('deadline').value,done:false});
+   save();$('taskForm').reset();$('taskInput').focus();render();
+ });
+ $('taskList').addEventListener('change',e=>{const id=e.target.dataset.check;if(!id)return;const t=tasks.find(x=>x.id===id);if(t){t.done=e.target.checked;save();render();}});
+ $('taskList').addEventListener('click',e=>{const id=e.target.dataset.delete;if(!id)return;if(confirm('Hapus kegiatan ini?')){tasks=tasks.filter(t=>t.id!==id);save();render();}});
+ document.querySelectorAll('.filter').forEach(b=>b.addEventListener('click',()=>{filter=b.dataset.filter;document.querySelectorAll('.filter').forEach(x=>x.classList.toggle('active',x===b));render();}));
+ $('search').addEventListener('input',render);
+ render();
+})();
+</script>
+</body>
+</html>
